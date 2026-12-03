@@ -35,6 +35,8 @@ export default function FAQ({ lang }: { lang: Language }) {
             </button>
             <div 
               id={`faq-answer-${index}`}
+              aria-hidden={activeIndex !== index}
+              inert={activeIndex !== index}
               className={`px-5 overflow-hidden transition-all duration-300 ease-in-out ${activeIndex === index ? 'max-h-96 pb-5 opacity-100' : 'max-h-0 opacity-0'}`}
             >
               <p className="text-slate-600 leading-relaxed border-t border-slate-200 pt-4">

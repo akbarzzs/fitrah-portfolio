@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import FadeUp from '../fadeup';
 import { dictionary, type Language } from '../../lib/dictionary';
+import { localizedPath } from '../../lib/site';
 
 export default function HeroSection({ lang }: { lang: Language }) {
   const { hero } = dictionary[lang];
@@ -22,7 +23,7 @@ export default function HeroSection({ lang }: { lang: Language }) {
               {hero.desc}
             </p>
             <Link
-              href={`/?lang=${lang}#services`}
+              href={`${localizedPath('/', lang)}#services`}
               className="group inline-flex w-fit max-w-full items-center justify-center gap-2 rounded-md border border-blue-500 bg-blue-700 px-7 py-3.5 font-semibold text-white transition-colors duration-200 hover:bg-blue-800"
             >
               {hero.cta}
@@ -33,7 +34,7 @@ export default function HeroSection({ lang }: { lang: Language }) {
 
         <div className="absolute inset-0 z-0 md:relative md:col-span-6 md:col-start-7 md:aspect-[4/3] md:overflow-hidden md:rounded-lg md:border md:border-slate-200 md:bg-white md:shadow-sm">
           <Image
-            src="/images/Gemini_Generated_Image_limd2nlimd2nlimd.png"
+            src="/images/hero-sop.webp"
             alt={hero.widgetImageAlt}
             fill
             sizes="(max-width: 767px) 100vw, (max-width: 1536px) 50vw, 40vw"

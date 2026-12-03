@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { getAllPosts, getPostBySlug } from './blog';
+import { getAllPosts, getPostBySlug, parseFrontmatter } from './blog';
 
 describe('blog content helpers', () => {
   it('returns post summaries sorted by publication date, newest first', () => {
@@ -27,4 +27,11 @@ describe('blog content helpers', () => {
       expect(getPostBySlug(slug)).toBeNull();
     },
   );
+
+  it('rejects frontmatter without a valid title and date', () => {
+    expect(() => parseFrontmatter('untitled', { date: '2026-01-01' }))
+      .toThrow('title must be a non-empty string');
+    expect(() => parseFrontmatter('undated', { title: 'Valid title', date: 'not-a-date' }))
+      .toThrow('date must be a valid date');
+  });
 });

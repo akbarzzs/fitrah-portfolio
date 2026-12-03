@@ -1,17 +1,19 @@
-import BlogSearch from '../../components/blogsearch';
-import { dictionary } from '../../lib/dictionary';
-import { getAllPosts } from '../../lib/blog';
-import { localizedUrl } from '../../lib/site';
+import { notFound } from 'next/navigation';
+import BlogSearch from '../../../components/blogsearch';
+import { dictionary, isLanguage } from '../../../lib/dictionary';
+import { getAllPosts } from '../../../lib/blog';
+import { localizedUrl } from '../../../lib/site';
 
 export const instant = false;
 
 type Props = {
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+  params: Promise<{ lang: string }>
 }
 
-export async function generateMetadata({ searchParams }: Props) {
-  const resolvedParams = await searchParams;
-  const currentLang = resolvedParams?.lang === 'en' ? 'en' : 'id';
+export async function generateMetadata({ params }: Props) {
+  const { lang } = await params;
+  if (!isLanguage(lang)) notFound();
+  const currentLang = lang;
   const { title, desc } = dictionary[currentLang].blogPage;
   const url = localizedUrl('/blog', currentLang);
 
@@ -23,6 +25,7 @@ export async function generateMetadata({ searchParams }: Props) {
       languages: {
         id: localizedUrl('/blog', 'id'),
         en: localizedUrl('/blog', 'en'),
+        'x-default': localizedUrl('/blog', 'id'),
       },
     },
     openGraph: {
@@ -36,9 +39,10 @@ export async function generateMetadata({ searchParams }: Props) {
   };
 }
 
-export default async function BlogList({ searchParams }: Props) {
-  const resolvedParams = await searchParams;
-  const currentLang = resolvedParams?.lang === 'en' ? 'en' : 'id';
+export default async function BlogList({ params }: Props) {
+  const { lang } = await params;
+  if (!isLanguage(lang)) notFound();
+  const currentLang = lang;
   const t = dictionary[currentLang].blogPage;
 
   const posts = getAllPosts();

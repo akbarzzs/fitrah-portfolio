@@ -1,8 +1,10 @@
-import './globals.css';
+import '../globals.css';
 import type { Metadata } from 'next';
-import Navbar from '../components/navbar';
-import FloatingWA from '../components/floatingwa';
-import { siteUrl } from '../lib/site';
+import { notFound } from 'next/navigation';
+import Navbar from '../../components/navbar';
+import FloatingWA from '../../components/floatingwa';
+import { isLanguage } from '../../lib/dictionary';
+import { siteUrl } from '../../lib/site';
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -20,19 +22,28 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export function generateStaticParams() {
+  return [{ lang: 'id' }, { lang: 'en' }];
+}
+
+export default async function RootLayout({
   children,
+  params,
 }: {
   children: React.ReactNode
+  params: Promise<{ lang: string }>
 }) {
+  const { lang } = await params;
+  if (!isLanguage(lang)) notFound();
+
   return (
-    <html lang="id" className="scroll-smooth" data-scroll-behavior="smooth">
+    <html lang={lang} className="scroll-smooth" data-scroll-behavior="smooth">
       <body className="font-sans bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen">
-        <Navbar />
+        <Navbar lang={lang} />
         <main className="flex-grow">
           {children}
         </main>
-        <FloatingWA />
+        <FloatingWA lang={lang} />
       </body>
     </html>
   );

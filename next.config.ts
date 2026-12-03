@@ -1,9 +1,11 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   experimental: {
     agentUpgrade: "security",
     agentFeedback: true,
+    globalNotFound: true,
     sri: {
       algorithm: 'sha256',
     },
@@ -30,16 +32,6 @@ const nextConfig: NextConfig = {
         destination: '/admin/index.html',
         permanent: false,
       },
-      {
-        source: '/blog/cara-menjadi-tampan-ala-fitrah',
-        destination: '/blog/pemetaan-proses-bisnis-untuk-sop',
-        permanent: true,
-      },
-      {
-        source: '/blog/first-post',
-        destination: '/blog/manfaat-sop-operasional',
-        permanent: true,
-      },
     ];
   },
   async headers() {
@@ -51,6 +43,7 @@ const nextConfig: NextConfig = {
       "frame-ancestors 'none'",
       "form-action 'self'",
       `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ''}`,
+      "script-src-attr 'none'",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https:",
@@ -64,6 +57,7 @@ const nextConfig: NextConfig = {
       "frame-ancestors 'none'",
       "form-action 'self' https://github.com https://*.netlify.com",
       "script-src 'self' 'unsafe-eval' https://identity.netlify.com https://unpkg.com",
+      "script-src-attr 'none'",
       "style-src 'self' 'unsafe-inline' https://unpkg.com",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https:",

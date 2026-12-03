@@ -14,6 +14,8 @@ export default function ZoomImage({ src, alt, lang, ...props }: ZoomImageProps) 
   const triggerRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const t = dictionary[lang].blogDetail;
+  const resolvedSrc = src || '';
+  const isExternalImage = /^https?:\/\//i.test(resolvedSrc);
 
   useEffect(() => {
     if (!isZoomed) return;
@@ -46,12 +48,12 @@ export default function ZoomImage({ src, alt, lang, ...props }: ZoomImageProps) 
         aria-label={`${t.enlargeImage}: ${alt || ''}`}
       >
         <Image
-          src={src || ''}
+          src={resolvedSrc}
           alt={alt || t.imageAlt}
           width={1200}
           height={800}
           sizes="(max-width: 768px) 100vw, 75vw"
-          unoptimized
+          unoptimized={isExternalImage}
           loading="lazy"
           className="w-full object-cover m-0 transition-transform duration-300 group-hover:scale-[1.01]"
           {...props}
@@ -72,12 +74,12 @@ export default function ZoomImage({ src, alt, lang, ...props }: ZoomImageProps) 
           onClick={() => setIsZoomed(false)}
         >
           <Image
-            src={src || ''}
+            src={resolvedSrc}
             alt={alt || t.enlargedImageAlt}
             width={1600}
             height={1200}
             sizes="100vw"
-            unoptimized
+            unoptimized={isExternalImage}
             className="max-w-full max-h-full object-contain rounded-lg shadow-2xl"
           />
           <button

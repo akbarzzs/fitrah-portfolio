@@ -20,11 +20,11 @@ npm run build
 
 ## Project structure
 
-- `app/` owns route entrypoints, route metadata, global styles, and generated SEO routes.
+- `app/[lang]/` owns the localized route tree and root layout; `app/` also contains global SEO routes and the global 404 page.
 - `components/home/` contains the homepage sections; `components/` contains UI shared across routes.
 - `lib/` contains server-side content access and small site utilities. Keep route rendering in `app/` and reusable presentation in components.
 - `content/blog/` is the Markdown source of truth for articles. Validate content behavior with `npm test`.
-- `proxy.ts` returns a real HTTP 404 for unknown blog slugs; it is needed because streamed not-found pages can otherwise return HTTP 200.
+- `proxy.ts` redirects legacy locale URLs to locale-prefixed routes and returns a real HTTP 404 for unknown blog slugs; it is needed because streamed not-found pages can otherwise return HTTP 200.
 - `public/admin/` contains the static Decap CMS entrypoint and configuration; `public/` contains files served as-is.
 - `next.config.ts` owns legacy URL redirects and response security headers.
 
@@ -32,9 +32,9 @@ When adding homepage content, put the section in `components/home/` and pass the
 
 ## Language and navigation
 
-The local dictionary in `lib/dictionary.ts` supports Indonesian and English. The active language is selected with `?lang=id` or `?lang=en` (Indonesian is the default). Keep the query parameter on internal links; homepage section links use `/?lang=<language>#<section>`.
+The local dictionary in `lib/dictionary.ts` supports Indonesian and English. Localized routes use `/id/...` and `/en/...`; `/` redirects to `/id`, and legacy `?lang=id|en` URLs redirect to the matching path. The root layout renders the correct HTML language on the server. Blog article content is currently authored in Indonesian only, so article metadata and the sitemap advertise Indonesian as the article language.
 
-Pages that read `searchParams` await the Next.js 16 Promise and opt out of instant navigation where required. Client Components using `useSearchParams()` must remain inside a `Suspense` boundary.
+Pages use the Next.js 16 Promise-based `params` prop for locale and slug data. Keep route content statically renderable; reserve Client Components for actual interactivity.
 
 ## Blog content
 
@@ -48,7 +48,7 @@ Set `NEXT_PUBLIC_SITE_URL` to the canonical site origin when deploying to a cust
 
 The Decap CMS entrypoint is `public/admin/index.html` and its Git Gateway configuration is `public/admin/config.yml`. Netlify Identity and Git Gateway must be enabled in the Netlify site before CMS login works. The CMS writes blog posts to `content/blog/` and uploaded media to `public/images/uploads/`. The Decap bundle is pinned with Subresource Integrity; update its integrity hash when upgrading it. The Identity widget is loaded from the official Netlify host because that endpoint does not support the cross-origin request required for SRI. The active CMS uses Netlify Identity/Git Gateway, not local GitHub OAuth variables.
 
-The contact form uses Netlify Forms. `public/contact.html` provides the static form definition used during Netlify's build-time form detection.
+The contact form uses Netlify Forms. `public/contact.html` provides the static form definition used during Netlify's build-time form detection and is the static target for the browser's URL-encoded POST, as required by the Netlify Next.js adapter.
 
 ## Security
 

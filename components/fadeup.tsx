@@ -2,24 +2,34 @@
 import { useEffect, useRef, useState } from 'react';
 
 export default function FadeUp({ children, delay = 0 }: { children: React.ReactNode, delay?: number }) {
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const domRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const currentRef = domRef.current;
+    if (
+      !currentRef
+      || !('IntersectionObserver' in window)
+      || window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      || currentRef.getBoundingClientRect().top <= window.innerHeight
+    ) {
+      return;
+    }
+
+    setIsVisible(false);
     const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-          if (domRef.current) observer.unobserve(domRef.current);
+          observer.unobserve(entry.target);
         }
       });
     }, { threshold: 0.1 });
 
-    const currentRef = domRef.current;
-    if (currentRef) observer.observe(currentRef);
+    observer.observe(currentRef);
 
     return () => {
-      if (currentRef) observer.unobserve(currentRef);
+      observer.unobserve(currentRef);
     };
   }, []);
 

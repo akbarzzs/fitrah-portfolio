@@ -1,5 +1,9 @@
 export type Language = 'id' | 'en';
 
+export function isLanguage(value: string): value is Language {
+  return value === 'id' || value === 'en';
+}
+
 export const dictionary = {
   id: {
     nav: {

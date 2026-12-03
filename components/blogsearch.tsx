@@ -5,6 +5,7 @@ import type { BlogPostSummary } from '../lib/blog';
 import { formatDate } from '../lib/date';
 import { dictionary } from '../lib/dictionary';
 import type { Language } from '../lib/dictionary';
+import { localizedPath } from '../lib/site';
 
 export default function BlogSearch({ posts, lang }: { posts: BlogPostSummary[]; lang: Language }) {
   const [query, setQuery] = useState('');
@@ -35,7 +36,7 @@ export default function BlogSearch({ posts, lang }: { posts: BlogPostSummary[]; 
                 {t.featured}
               </span>
               <h2 className="text-2xl md:text-4xl font-bold text-white tracking-tight mb-7">
-                <Link href={`/blog/${featuredPost.slug}?lang=${lang}`}>
+                <Link href={localizedPath(`/blog/${featuredPost.slug}`, lang)}>
                   {featuredPost.frontmatter.title}
                 </Link>
               </h2>
@@ -44,7 +45,7 @@ export default function BlogSearch({ posts, lang }: { posts: BlogPostSummary[]; 
             <div className="pt-5 border-t border-slate-700 flex items-center justify-between text-sm text-slate-300">
               <span>{formatDate(featuredPost.frontmatter.date, lang)}</span>
               <Link
-                href={`/blog/${featuredPost.slug}?lang=${lang}`}
+                href={localizedPath(`/blog/${featuredPost.slug}`, lang)}
                 className="text-blue-200 font-semibold hover:text-white hover:underline flex items-center gap-1 transition-colors"
               >
                 {t.readFull}
@@ -75,7 +76,7 @@ export default function BlogSearch({ posts, lang }: { posts: BlogPostSummary[]; 
               {post.frontmatter.category || t.category}
             </div>
             <h3 className="text-lg font-semibold text-slate-900 mb-3 hover:text-blue-700 transition-colors">
-              <Link href={`/blog/${post.slug}?lang=${lang}`}>
+              <Link href={localizedPath(`/blog/${post.slug}`, lang)}>
                 {post.frontmatter.title}
               </Link>
             </h3>
@@ -87,7 +88,7 @@ export default function BlogSearch({ posts, lang }: { posts: BlogPostSummary[]; 
             <div className="mt-auto pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
               <span>{formatDate(post.frontmatter.date, lang)}</span>
               <Link
-                href={`/blog/${post.slug}?lang=${lang}`}
+                href={localizedPath(`/blog/${post.slug}`, lang)}
                 className="text-blue-600 font-semibold hover:underline"
               >
                 {t.readMore}

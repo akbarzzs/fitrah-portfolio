@@ -1,11 +1,15 @@
 'use client';
-import { useState, type FormEvent } from 'react';
+import { useId, useState, type FormEvent } from 'react';
 import { dictionary } from '../lib/dictionary';
 import type { Language } from '../lib/dictionary';
 
 export default function ContactForm({ lang }: { lang: Language }) {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
+  const formId = `contact-${lang}-${useId().replace(/:/g, '')}`;
   const t = dictionary[lang].contactForm;
+  const nameId = `${formId}-name`;
+  const emailId = `${formId}-email`;
+  const messageId = `${formId}-message`;
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -18,7 +22,7 @@ export default function ContactForm({ lang }: { lang: Language }) {
     const timeoutId = window.setTimeout(() => controller.abort(), 15_000);
 
     try {
-      const res = await fetch('/', {
+      const res = await fetch('/contact.html', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: encodedData.toString(),
@@ -72,16 +76,16 @@ export default function ContactForm({ lang }: { lang: Language }) {
       )}
 
       <div className="mb-6">
-        <label htmlFor="name" className="block text-sm font-medium text-slate-700 mb-2">{t.name}</label>
-        <input type="text" id="name" name="name" required className="w-full px-4 py-3 rounded-md bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors" placeholder={t.namePlaceholder} disabled={status === 'submitting'} />
+        <label htmlFor={nameId} className="block text-sm font-medium text-slate-700 mb-2">{t.name}</label>
+        <input type="text" id={nameId} name="name" required className="w-full px-4 py-3 rounded-md bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors" placeholder={t.namePlaceholder} disabled={status === 'submitting'} />
       </div>
       <div className="mb-6">
-        <label htmlFor="email" className="block text-sm font-medium text-slate-700 mb-2">{t.email}</label>
-        <input type="email" id="email" name="email" required className="w-full px-4 py-3 rounded-md bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors" placeholder={t.emailPlaceholder} disabled={status === 'submitting'} />
+        <label htmlFor={emailId} className="block text-sm font-medium text-slate-700 mb-2">{t.email}</label>
+        <input type="email" id={emailId} name="email" required className="w-full px-4 py-3 rounded-md bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors" placeholder={t.emailPlaceholder} disabled={status === 'submitting'} />
       </div>
       <div className="mb-8">
-        <label htmlFor="message" className="block text-sm font-medium text-slate-700 mb-2">{t.message}</label>
-        <textarea id="message" name="message" rows={4} required className="w-full px-4 py-3 rounded-md bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors" placeholder={t.messagePlaceholder} disabled={status === 'submitting'}></textarea>
+        <label htmlFor={messageId} className="block text-sm font-medium text-slate-700 mb-2">{t.message}</label>
+        <textarea id={messageId} name="message" rows={4} required className="w-full px-4 py-3 rounded-md bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors" placeholder={t.messagePlaceholder} disabled={status === 'submitting'}></textarea>
       </div>
       {status === 'error' && <p role="alert" className="text-sm text-red-700 mb-4">{t.error}</p>}
       <button type="submit" disabled={status === 'submitting'} className="w-full py-3.5 bg-blue-700 hover:bg-blue-800 disabled:bg-slate-400 text-white font-semibold rounded-md transition-colors flex items-center justify-center gap-2 group">

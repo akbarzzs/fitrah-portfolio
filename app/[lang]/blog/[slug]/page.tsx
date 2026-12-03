@@ -1,13 +1,14 @@
 import ReactMarkdown from 'react-markdown';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import BackToTop from '../../../components/backtotop';
-import CodeBlock from '../../../components/codeblock';
-import ZoomImage from '../../../components/zoomimage';
-import { dictionary, type Language } from '../../../lib/dictionary';
-import { getAllPosts, getPostBySlug } from '../../../lib/blog';
-import { formatDate } from '../../../lib/date';
-import { localizedUrl } from '../../../lib/site';
+import BackToTop from '../../../../components/backtotop';
+import CodeBlock from '../../../../components/codeblock';
+import ZoomImage from '../../../../components/zoomimage';
+import { dictionary, isLanguage, type Language } from '../../../../lib/dictionary';
+import { getAllPosts, getPostBySlug } from '../../../../lib/blog';
+import { formatDate } from '../../../../lib/date';
+import { localizedPath, localizedUrl } from '../../../../lib/site';
+import { buildBlogPostJsonLd, serializeJsonLd } from '../../../../lib/structured-data';
 
 export const instant = false;
 
@@ -22,63 +23,74 @@ const calculateReadingTime = (content: string) => {
 };
 
 type Props = {
-  params: Promise<{ slug: string }>,
-  searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+  params: Promise<{ lang: string; slug: string }>
 }
 
-export async function generateMetadata({ params, searchParams }: Props) {
-  const { slug } = await params;
+export async function generateMetadata({ params }: Props) {
+  const { lang, slug } = await params;
+  if (!isLanguage(lang)) notFound();
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
-  const resolvedParams = await searchParams;
-  const currentLang: Language = resolvedParams?.lang === 'en' ? 'en' : 'id';
   const title = post.frontmatter.title;
   const description = post.frontmatter.excerpt
     || `${title} — panduan praktis tentang SOP dan sistem operasional bisnis.`;
   const articlePath = `/blog/${slug}`;
-  const url = localizedUrl(articlePath, currentLang);
+  const url = localizedUrl(articlePath, 'id');
 
   return {
     title,
     description,
+    ...(lang === 'en' ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: url,
-      languages: {
-        id: localizedUrl(articlePath, 'id'),
-        en: localizedUrl(articlePath, 'en'),
-      },
     },
     openGraph: {
       title,
       description,
       url,
       siteName: 'Konsultan SOP & Job Description',
-      locale: currentLang === 'en' ? 'en_US' : 'id_ID',
+      locale: 'id_ID',
       type: 'article' as const,
       ...(post.frontmatter.date ? { publishedTime: post.frontmatter.date } : {}),
     },
   };
 }
 
-export default async function BlogPost({ params, searchParams }: Props) {
-  const { slug } = await params;
+export default async function BlogPost({ params }: Props) {
+  const { lang, slug } = await params;
+  if (!isLanguage(lang)) notFound();
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
-  const resolvedParams = await searchParams;
-  const currentLang: Language = resolvedParams?.lang === 'en' ? 'en' : 'id';
+  const currentLang: Language = lang;
   const t = dictionary[currentLang].blogDetail;
   
   const { frontmatter, content } = post;
   const publishedDate = formatDate(frontmatter.date, currentLang);
   const readingTime = calculateReadingTime(content);
-  const articleUrl = localizedUrl(`/blog/${slug}`, currentLang);
+  const articleUrl = localizedUrl(`/blog/${slug}`, 'id');
+  const articleDescription = frontmatter.excerpt
+    || `${frontmatter.title} — panduan praktis tentang SOP dan sistem operasional bisnis.`;
 
   return (
     <div className="bg-white min-h-screen pt-12 md:pt-16 pb-20">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: serializeJsonLd(
+            buildBlogPostJsonLd({
+              title: frontmatter.title,
+              description: articleDescription,
+              url: articleUrl,
+              datePublished: frontmatter.date,
+              category: frontmatter.category,
+            }),
+          ),
+        }}
+      />
       <div className="max-w-3xl mx-auto px-6">
-        <Link href={`/blog?lang=${currentLang}`} className="inline-flex items-center gap-2 text-slate-600 hover:text-blue-700 transition-colors mb-9 group font-medium relative z-10">
+        <Link href={localizedPath('/blog', currentLang)} className="inline-flex items-center gap-2 text-slate-600 hover:text-blue-700 transition-colors mb-9 group font-medium relative z-10">
           <svg className="w-5 h-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M7 16l-4-4m0 0l4-4m-4 4h18"></path></svg>
           {t.back}
         </Link>
@@ -95,12 +107,12 @@ export default async function BlogPost({ params, searchParams }: Props) {
               {readingTime} {t.readTime}
             </span>
           </div>
-          <h1 className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight tracking-tight">
+          <h1 lang="id" className="text-3xl md:text-4xl font-bold text-slate-900 leading-tight tracking-tight">
             {frontmatter.title}
           </h1>
         </header>
 
-        <article className="prose prose-lg prose-slate prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-blue-700 prose-a:decoration-blue-200 hover:prose-a:decoration-blue-700 prose-a:underline-offset-4 max-w-none">
+        <article lang="id" className="prose prose-lg prose-slate prose-headings:font-semibold prose-headings:tracking-tight prose-a:text-blue-700 prose-a:decoration-blue-200 hover:prose-a:decoration-blue-700 prose-a:underline-offset-4 max-w-none">
           <ReactMarkdown
             components={{
               pre({ node: _node, children, ...props }) {
@@ -114,7 +126,23 @@ export default async function BlogPost({ params, searchParams }: Props) {
               h1({ node: _node, children, ...props }) {
                 void _node;
                 return <h2 {...props}>{children}</h2>;
-              }
+              },
+              a({ node: _node, href, children, ...props }) {
+                void _node;
+                const isExternal = typeof href === 'string' && /^https?:\/\//i.test(href);
+                if (isExternal) {
+                  return (
+                    <a href={href} target="_blank" rel="noopener noreferrer" {...props}>
+                      {children}
+                    </a>
+                  );
+                }
+                return (
+                  <a href={href} {...props}>
+                    {children}
+                  </a>
+                );
+              },
             }}
           >
             {content}
@@ -146,7 +174,7 @@ export default async function BlogPost({ params, searchParams }: Props) {
           </div>
         </div>
       </div>
-      <BackToTop />
+      <BackToTop lang={currentLang} />
     </div>
   );
 }

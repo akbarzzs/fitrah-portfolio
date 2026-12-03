@@ -25,6 +25,36 @@ function normalizeDate(value: unknown): string {
   return Number.isNaN(date.getTime()) ? '' : date.toISOString();
 }
 
+export function parseFrontmatter(
+  slug: string,
+  data: unknown,
+): BlogPostSummary['frontmatter'] {
+  if (typeof data !== 'object' || data === null || Array.isArray(data)) {
+    throw new Error(`Invalid blog post "${slug}.md": frontmatter must be an object.`);
+  }
+
+  const metadata = data as Record<string, unknown>;
+  const title = typeof metadata.title === 'string' ? metadata.title.trim() : '';
+  if (!title) {
+    throw new Error(`Invalid blog post "${slug}.md": title must be a non-empty string.`);
+  }
+
+  const date = normalizeDate(metadata.date);
+  if (!date) {
+    throw new Error(`Invalid blog post "${slug}.md": date must be a valid date.`);
+  }
+
+  const excerpt = typeof metadata.excerpt === 'string' ? metadata.excerpt.trim() : undefined;
+  const category = typeof metadata.category === 'string' ? metadata.category.trim() : undefined;
+
+  return {
+    title,
+    date,
+    ...(excerpt ? { excerpt } : {}),
+    ...(category ? { category } : {}),
+  };
+}
+
 function readPost(slug: string): BlogPost | null {
   if (!/^[\w-]+$/.test(slug)) return null;
 
@@ -32,19 +62,10 @@ function readPost(slug: string): BlogPost | null {
   if (!fs.existsSync(fullPath)) return null;
 
   const { data, content } = matter(fs.readFileSync(fullPath, 'utf8'));
-  const metadata = data as Record<string, unknown>;
-  const title = typeof metadata.title === 'string' ? metadata.title : slug;
-  const excerpt = typeof metadata.excerpt === 'string' ? metadata.excerpt : undefined;
-  const category = typeof metadata.category === 'string' ? metadata.category : undefined;
 
   return {
     slug,
-    frontmatter: {
-      title,
-      date: normalizeDate(metadata.date),
-      ...(excerpt ? { excerpt } : {}),
-      ...(category ? { category } : {}),
-    },
+    frontmatter: parseFrontmatter(slug, data),
     content,
   };
 }
