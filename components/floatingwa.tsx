@@ -1,4 +1,3 @@
-'use client';
 import { dictionary, type Language } from '../lib/dictionary';
 import { contactDetails } from '../lib/contact';
 

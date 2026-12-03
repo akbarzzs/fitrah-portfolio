@@ -103,10 +103,10 @@ function NavbarContent({ lang }: { lang: Language }) {
               }`}
             />
             {/* Labels */}
-            <span className={`relative z-10 w-1/2 text-center text-xs font-semibold transition-colors select-none ${lang === 'id' ? 'text-white' : 'text-slate-500'}`}>
+            <span className={`relative z-10 w-1/2 text-center text-xs font-semibold transition-colors select-none ${lang === 'id' ? 'text-white' : 'text-slate-600'}`}>
               ID
             </span>
-            <span className={`relative z-10 w-1/2 text-center text-xs font-semibold transition-colors select-none ${lang === 'en' ? 'text-white' : 'text-slate-500'}`}>
+            <span className={`relative z-10 w-1/2 text-center text-xs font-semibold transition-colors select-none ${lang === 'en' ? 'text-white' : 'text-slate-600'}`}>
               EN
             </span>
           </a>

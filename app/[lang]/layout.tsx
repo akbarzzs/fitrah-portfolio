@@ -42,8 +42,8 @@ export default async function RootLayout({
         <Navbar lang={lang} />
         <main className="flex-grow">
           {children}
+          <FloatingWA lang={lang} />
         </main>
-        <FloatingWA lang={lang} />
       </body>
     </html>
   );
