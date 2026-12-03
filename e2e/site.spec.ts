@@ -74,10 +74,7 @@ test('home and article pages expose social share images', async ({ page, request
   }
 });
 
-test('hero and article offer a WhatsApp consultation shortcut', async ({ page }) => {
-  await page.goto('/id');
-  await expect(page.locator('section a[href^="https://wa.me/"]').first()).toBeVisible();
-
+test('article offers a WhatsApp consultation shortcut', async ({ page }) => {
   await page.goto('/id/blog/pemetaan-proses-bisnis-untuk-sop');
   const cta = page.locator('aside[aria-labelledby="article-cta-title"]');
   await expect(cta.locator('a[href^="https://wa.me/"]')).toBeVisible();

@@ -25,7 +25,6 @@ export const dictionary = {
       titleHighlight: "Bahkan Saat Anda Liburan.",
       desc: "Hentikan ketergantungan operasional pada figur tertentu. Kami bantu bangun SOP terstruktur, praktis, dan siap dieksekusi tim tanpa perlu Anda awasi 24/7.",
       cta: "Pelajari Layanan",
-      ctaSecondary: "Konsultasi via WhatsApp",
       widgetImageAlt: "Konsultan menunjuk diagram tahapan pengembangan SOP di papan tulis",
     },
     services: {
@@ -184,7 +183,6 @@ export const dictionary = {
       titleHighlight: "Even on Vacation.",
       desc: "Stop relying on specific individuals. We help build structured, practical SOPs ready to be executed by your team without 24/7 supervision.",
       cta: "Explore Services",
-      ctaSecondary: "Chat on WhatsApp",
       widgetImageAlt: "Consultant pointing to an SOP development diagram on a whiteboard",
     },
     services: {
