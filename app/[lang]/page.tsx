@@ -10,7 +10,7 @@ import ServicesSection from '../../components/home/services-section';
 import SiteFooter from '../../components/home/site-footer';
 import { getAllPosts } from '../../lib/blog';
 import { isLanguage, type Language } from '../../lib/dictionary';
-import { localizedUrl } from '../../lib/site';
+import { localizedUrl, ogImages } from '../../lib/site';
 import { buildHomeJsonLd, serializeJsonLd } from '../../lib/structured-data';
 
 export const instant = false;
@@ -50,7 +50,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       locale: isEnglish ? 'en_US' : 'id_ID',
       alternateLocale: isEnglish ? 'id_ID' : 'en_US',
       type: 'website',
+      images: ogImages(lang, title),
     },
+    twitter: { card: 'summary_large_image' },
   };
 }
 

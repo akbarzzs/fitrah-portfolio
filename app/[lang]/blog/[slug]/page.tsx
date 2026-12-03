@@ -7,7 +7,8 @@ import ZoomImage from '../../../../components/zoomimage';
 import { dictionary, isLanguage, type Language } from '../../../../lib/dictionary';
 import { getAllPosts, getPostBySlug } from '../../../../lib/blog';
 import { formatDate } from '../../../../lib/date';
-import { localizedPath, localizedUrl } from '../../../../lib/site';
+import { whatsappUrl } from '../../../../lib/contact';
+import { localizedPath, localizedUrl, ogImages } from '../../../../lib/site';
 import { buildBlogPostJsonLd, serializeJsonLd } from '../../../../lib/structured-data';
 
 export const instant = false;
@@ -45,6 +46,7 @@ export async function generateMetadata({ params }: Props) {
     alternates: {
       canonical: url,
     },
+    twitter: { card: 'summary_large_image' as const },
     openGraph: {
       title,
       description,
@@ -52,6 +54,7 @@ export async function generateMetadata({ params }: Props) {
       siteName: 'Konsultan SOP & Job Description',
       locale: 'id_ID',
       type: 'article' as const,
+      images: ogImages('id', title),
       ...(post.frontmatter.date ? { publishedTime: post.frontmatter.date } : {}),
     },
   };
@@ -148,6 +151,15 @@ export default async function BlogPost({ params }: Props) {
             {content}
           </ReactMarkdown>
         </article>
+
+        <aside aria-labelledby="article-cta-title" className="mt-14 rounded-lg border border-blue-100 bg-blue-50 p-7 md:p-9">
+          <h2 id="article-cta-title" className="text-xl md:text-2xl font-bold text-slate-900 mb-2">{t.ctaTitle}</h2>
+          <p className="text-slate-600 mb-6">{t.ctaDesc}</p>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <a href={whatsappUrl(dictionary[currentLang].floatingWhatsApp.message)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-md bg-blue-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-800">{t.ctaWhatsApp}</a>
+            <Link href={`${localizedPath('/', currentLang)}#contact`} className="inline-flex items-center justify-center rounded-md border border-blue-300 bg-white px-6 py-3 font-semibold text-blue-800 transition-colors hover:bg-blue-100">{t.ctaForm}</Link>
+          </div>
+        </aside>
 
         <div className="mt-14 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">

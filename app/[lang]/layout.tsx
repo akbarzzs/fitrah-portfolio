@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import Navbar from '../../components/navbar';
 import FloatingWA from '../../components/floatingwa';
 import { isLanguage } from '../../lib/dictionary';
-import { siteUrl } from '../../lib/site';
+import { ogImages, siteUrl } from '../../lib/site';
 
 export const metadata: Metadata = {
   metadataBase: siteUrl,
@@ -19,7 +19,9 @@ export const metadata: Metadata = {
     siteName: 'Konsultan SOP & Job Description',
     locale: 'id_ID',
     type: 'website',
+    images: ogImages('id', 'Konsultan SOP & Job Description'),
   },
+  twitter: { card: 'summary_large_image' },
 };
 
 export function generateStaticParams() {

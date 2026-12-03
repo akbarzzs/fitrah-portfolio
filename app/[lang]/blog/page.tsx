@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import BlogSearch from '../../../components/blogsearch';
 import { dictionary, isLanguage } from '../../../lib/dictionary';
 import { getAllPosts } from '../../../lib/blog';
-import { localizedUrl } from '../../../lib/site';
+import { localizedUrl, ogImages } from '../../../lib/site';
 
 export const instant = false;
 
@@ -35,7 +35,9 @@ export async function generateMetadata({ params }: Props) {
       siteName: 'Konsultan SOP & Job Description',
       locale: currentLang === 'en' ? 'en_US' : 'id_ID',
       type: 'website' as const,
+      images: ogImages(currentLang, title),
     },
+    twitter: { card: 'summary_large_image' as const },
   };
 }
 

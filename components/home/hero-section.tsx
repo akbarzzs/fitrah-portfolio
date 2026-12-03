@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import FadeUp from '../fadeup';
 import { dictionary, type Language } from '../../lib/dictionary';
+import { whatsappUrl } from '../../lib/contact';
 import { localizedPath } from '../../lib/site';
 
 export default function HeroSection({ lang }: { lang: Language }) {
@@ -22,6 +23,7 @@ export default function HeroSection({ lang }: { lang: Language }) {
             <p className="mb-8 max-w-xl text-lg leading-relaxed text-slate-200 md:text-slate-600">
               {hero.desc}
             </p>
+            <div className="flex flex-col gap-3 sm:flex-row">
             <Link
               href={`${localizedPath('/', lang)}#services`}
               className="group inline-flex w-fit max-w-full items-center justify-center gap-2 rounded-md border border-blue-500 bg-blue-700 px-7 py-3.5 font-semibold text-white transition-colors duration-200 hover:bg-blue-800"
@@ -29,6 +31,15 @@ export default function HeroSection({ lang }: { lang: Language }) {
               {hero.cta}
               <svg className="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
             </Link>
+              <a
+                href={whatsappUrl(dictionary[lang].floatingWhatsApp.message)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex w-fit max-w-full items-center justify-center gap-2 rounded-md border border-white/60 px-7 py-3.5 font-semibold text-white transition-colors duration-200 hover:bg-white/10 md:border-slate-300 md:text-slate-800 md:hover:bg-slate-100"
+              >
+                {hero.ctaSecondary}
+              </a>
+            </div>
           </FadeUp>
         </div>
 

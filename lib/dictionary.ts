@@ -25,6 +25,7 @@ export const dictionary = {
       titleHighlight: "Bahkan Saat Anda Liburan.",
       desc: "Hentikan ketergantungan operasional pada figur tertentu. Kami bantu bangun SOP terstruktur, praktis, dan siap dieksekusi tim tanpa perlu Anda awasi 24/7.",
       cta: "Pelajari Layanan",
+      ctaSecondary: "Konsultasi via WhatsApp",
       widgetImageAlt: "Konsultan menunjuk diagram tahapan pengembangan SOP di papan tulis",
     },
     services: {
@@ -110,6 +111,12 @@ export const dictionary = {
       label: "Chat melalui WhatsApp",
       message: "Halo tim Konsultan SOP, saya ingin berdiskusi tentang sistem operasional bisnis.",
     },
+    errorPage: {
+      title: "Terjadi Kendala",
+      description: "Maaf, halaman ini gagal dimuat. Silakan coba lagi, atau hubungi kami langsung jika masalah berlanjut.",
+      retry: "Coba Lagi",
+      home: "Kembali ke Beranda",
+    },
     notFound: {
       title: "Halaman Tidak Ditemukan",
       description: "Maaf, halaman yang Anda cari mungkin sudah dipindah, dihapus, atau memang tidak pernah ada.",
@@ -144,6 +151,10 @@ export const dictionary = {
       readTime: "menit baca",
       share: "Bagikan:",
       shareLinkedIn: "Bagikan ke LinkedIn",
+      ctaTitle: "Butuh bantuan menyusun SOP untuk bisnis Anda?",
+      ctaDesc: "Ceritakan kendala operasional Anda, kami bantu petakan langkah awalnya.",
+      ctaWhatsApp: "Chat via WhatsApp",
+      ctaForm: "Isi Form Konsultasi",
       codeCopy: "Salin",
       codeCopied: "Tersalin!",
       codeCopyFailed: "Gagal menyalin",
@@ -173,6 +184,7 @@ export const dictionary = {
       titleHighlight: "Even on Vacation.",
       desc: "Stop relying on specific individuals. We help build structured, practical SOPs ready to be executed by your team without 24/7 supervision.",
       cta: "Explore Services",
+      ctaSecondary: "Chat on WhatsApp",
       widgetImageAlt: "Consultant pointing to an SOP development diagram on a whiteboard",
     },
     services: {
@@ -258,6 +270,12 @@ export const dictionary = {
       label: "Chat on WhatsApp",
       message: "Hello, I would like to discuss my business operations system.",
     },
+    errorPage: {
+      title: "Something Went Wrong",
+      description: "Sorry, this page failed to load. Please try again, or contact us directly if the problem continues.",
+      retry: "Try Again",
+      home: "Return to Home",
+    },
     notFound: {
       title: "Page Not Found",
       description: "Sorry, the page you are looking for may have moved, been deleted, or never existed.",
@@ -292,6 +310,10 @@ export const dictionary = {
       readTime: "min read",
       share: "Share:",
       shareLinkedIn: "Share on LinkedIn",
+      ctaTitle: "Need help building SOPs for your business?",
+      ctaDesc: "Tell us about your operational challenges and we will help map out the first steps.",
+      ctaWhatsApp: "Chat on WhatsApp",
+      ctaForm: "Open Consultation Form",
       codeCopy: "Copy",
       codeCopied: "Copied!",
       codeCopyFailed: "Copy failed",
