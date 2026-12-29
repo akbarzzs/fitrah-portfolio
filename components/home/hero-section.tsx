@@ -8,18 +8,18 @@ export default function HeroSection({ lang }: { lang: Language }) {
   const { hero } = dictionary[lang];
 
   return (
-    <section className="relative isolate flex items-center overflow-hidden bg-slate-950 px-6 pt-6 pb-16 md:bg-slate-50 md:py-28">
+    <section className="relative isolate flex items-center overflow-hidden bg-slate-50 px-6 pt-6 pb-16 md:py-28">
       <div className="mx-auto grid w-full max-w-7xl items-center gap-0 md:grid-cols-12 md:gap-12">
         <div className="relative z-10 flex flex-col items-start text-left md:col-span-6">
           <FadeUp>
-            <div className="mb-6 inline-block border-l-2 border-blue-300 px-3 py-1 text-sm font-semibold tracking-wide text-blue-100 md:border-blue-600 md:text-blue-700">
+            <div className="mb-6 inline-block border-l-2 border-blue-600 px-3 py-1 text-sm font-semibold tracking-wide text-blue-700">
               {hero.badge}
             </div>
-            <h1 className="mb-6 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl md:text-slate-900">
+            <h1 className="mb-6 text-4xl font-bold leading-[1.12] tracking-tight text-slate-900 sm:text-5xl md:text-6xl">
               {hero.titleMain} <br />
-              <span className="text-blue-700 [text-shadow:0_0_2px_rgb(255_255_255/0.55)] md:[text-shadow:none]">{hero.titleHighlight}</span>
+              <span className="text-blue-700">{hero.titleHighlight}</span>
             </h1>
-            <p className="mb-8 max-w-xl text-lg leading-relaxed text-slate-200 md:text-slate-600">
+            <p className="mb-8 max-w-xl text-lg leading-relaxed text-slate-600">
               {hero.desc}
             </p>
             <div>
@@ -44,7 +44,7 @@ export default function HeroSection({ lang }: { lang: Language }) {
             className="absolute inset-0 h-full w-full scale-105 object-cover blur-[2px] md:scale-100 md:blur-none"
             loading="eager"
           />
-          <div aria-hidden="true" className="absolute inset-0 bg-slate-950/75 md:hidden" />
+          <div aria-hidden="true" className="absolute inset-0 bg-slate-50/85 md:hidden" />
         </div>
       </div>
     </section>
