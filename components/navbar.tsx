@@ -82,19 +82,19 @@ function NavbarContent({ lang }: { lang: Language }) {
         </button>
 
         <div className="hidden lg:flex gap-7 items-center font-medium text-sm text-slate-600">
-          <Link href={homePath} className={`${pathname === homePath && activeSection === '' ? 'text-blue-700' : 'hover:text-blue-700'} transition-colors`}>{t.home}</Link>
-          <Link href={`${homePath}#services`} className={`${activeSection === 'services' ? 'text-blue-700' : 'hover:text-blue-700'} transition-colors`}>{t.services}</Link>
-          <Link href={`${homePath}#about`} className={`${activeSection === 'about' ? 'text-blue-700' : 'hover:text-blue-700'} transition-colors`}>{t.about}</Link>
-          <Link href={`${homePath}#experience`} className={`${activeSection === 'experience' ? 'text-blue-700' : 'hover:text-blue-700'} transition-colors`}>{t.experience}</Link>
-          <Link href={blogPath} className={`${pathname.includes('/blog') ? 'text-blue-700' : 'hover:text-blue-700'} transition-colors`}>{t.blog}</Link>
-          <Link href={`${homePath}#contact`} className={`${activeSection === 'contact' ? 'text-blue-700' : 'hover:text-blue-700'} transition-colors`}>{t.contact}</Link>
+          <Link href={homePath} className={`${pathname === homePath && activeSection === '' ? 'text-blue-700' : 'hover:text-blue-700'} py-2 transition-colors`}>{t.home}</Link>
+          <Link href={`${homePath}#services`} className={`${activeSection === 'services' ? 'text-blue-700' : 'hover:text-blue-700'} py-2 transition-colors`}>{t.services}</Link>
+          <Link href={`${homePath}#about`} className={`${activeSection === 'about' ? 'text-blue-700' : 'hover:text-blue-700'} py-2 transition-colors`}>{t.about}</Link>
+          <Link href={`${homePath}#experience`} className={`${activeSection === 'experience' ? 'text-blue-700' : 'hover:text-blue-700'} py-2 transition-colors`}>{t.experience}</Link>
+          <Link href={blogPath} className={`${pathname.includes('/blog') ? 'text-blue-700' : 'hover:text-blue-700'} py-2 transition-colors`}>{t.blog}</Link>
+          <Link href={`${homePath}#contact`} className={`${activeSection === 'contact' ? 'text-blue-700' : 'hover:text-blue-700'} py-2 transition-colors`}>{t.contact}</Link>
 
           {/* Toggle Switch Button ID | EN */}
           <a
             href={localizedPath(routePath, newLang)}
             onClick={(event) => preserveLanguageLocation(event, newLang)}
             className="relative inline-flex items-center bg-slate-100 border border-slate-200 rounded-md p-1 w-20 h-9 transition-colors hover:border-slate-300"
-            aria-label={t.switchLanguage}
+            aria-label={`ID EN: ${t.switchLanguage}`}
           >
             {/* Sliding Pill Indicator */}
             <span

@@ -32,7 +32,7 @@ export default function FeaturedBlogGrid({ posts, lang }: { posts: BlogPostSumma
               <span>{formatDate(featuredPost.frontmatter.date, lang)}</span>
               <Link
                 href={localizedPath(`/blog/${featuredPost.slug}`, lang)}
-                className="text-blue-200 font-semibold hover:text-white hover:underline flex items-center gap-1 transition-colors"
+                className="text-blue-200 font-semibold hover:text-white hover:underline flex items-center gap-1 py-2 transition-colors"
               >
                 {t.readFull}
               </Link>
@@ -42,7 +42,7 @@ export default function FeaturedBlogGrid({ posts, lang }: { posts: BlogPostSumma
       )}
 
       {smallPosts.length > 0 && (
-        <div className="grid md:grid-cols-3 gap-6 md:gap-8">
+        <div className={`grid gap-6 md:gap-8 ${smallPosts.length === 1 ? '' : smallPosts.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'}`}>
           {smallPosts.map((post) => (
             <article
               key={post.slug}
@@ -65,7 +65,7 @@ export default function FeaturedBlogGrid({ posts, lang }: { posts: BlogPostSumma
                 <span>{formatDate(post.frontmatter.date, lang)}</span>
                 <Link
                   href={localizedPath(`/blog/${post.slug}`, lang)}
-                  className="text-blue-600 font-semibold hover:underline"
+                  className="text-blue-600 font-semibold hover:underline py-2"
                 >
                   {t.readMore}
                 </Link>

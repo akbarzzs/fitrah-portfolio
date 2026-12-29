@@ -4,6 +4,7 @@ import { useId, useState, type FormEvent } from 'react';
 import { dictionary } from '../lib/dictionary';
 import type { Language } from '../lib/dictionary';
 import { localizedPath } from '../lib/site';
+import { whatsappUrl } from '../lib/contact';
 
 export default function ContactForm({ lang }: { lang: Language }) {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -12,6 +13,7 @@ export default function ContactForm({ lang }: { lang: Language }) {
   const nameId = `${formId}-name`;
   const emailId = `${formId}-email`;
   const messageId = `${formId}-message`;
+  const whatsappId = `${formId}-whatsapp`;
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -80,17 +82,28 @@ export default function ContactForm({ lang }: { lang: Language }) {
 
       <div className="mb-6">
         <label htmlFor={nameId} className="block text-sm font-medium text-slate-700 mb-2">{t.name}</label>
-        <input type="text" id={nameId} name="name" required className="w-full px-4 py-3 rounded-md bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors" placeholder={t.namePlaceholder} disabled={status === 'submitting'} />
+        <input type="text" id={nameId} name="name" required maxLength={100} autoComplete="name" className="w-full px-4 py-3 rounded-md bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors" placeholder={t.namePlaceholder} disabled={status === 'submitting'} />
       </div>
       <div className="mb-6">
         <label htmlFor={emailId} className="block text-sm font-medium text-slate-700 mb-2">{t.email}</label>
-        <input type="email" id={emailId} name="email" required className="w-full px-4 py-3 rounded-md bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors" placeholder={t.emailPlaceholder} disabled={status === 'submitting'} />
+        <input type="email" id={emailId} name="email" required maxLength={254} autoComplete="email" className="w-full px-4 py-3 rounded-md bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors" placeholder={t.emailPlaceholder} disabled={status === 'submitting'} />
+      </div>
+      <div className="mb-6">
+        <label htmlFor={whatsappId} className="block text-sm font-medium text-slate-700 mb-2">{t.whatsapp}</label>
+        <input type="tel" id={whatsappId} name="whatsapp" maxLength={20} autoComplete="tel" className="w-full px-4 py-3 rounded-md bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors" placeholder={t.whatsappPlaceholder} disabled={status === 'submitting'} />
       </div>
       <div className="mb-8">
         <label htmlFor={messageId} className="block text-sm font-medium text-slate-700 mb-2">{t.message}</label>
-        <textarea id={messageId} name="message" rows={4} required className="w-full px-4 py-3 rounded-md bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors" placeholder={t.messagePlaceholder} disabled={status === 'submitting'}></textarea>
+        <textarea id={messageId} name="message" rows={4} required maxLength={2000} className="w-full px-4 py-3 rounded-md bg-white border border-slate-300 text-slate-900 placeholder:text-slate-400 focus:border-blue-600 focus:ring-1 focus:ring-blue-600 transition-colors" placeholder={t.messagePlaceholder} disabled={status === 'submitting'}></textarea>
       </div>
-      {status === 'error' && <p role="alert" className="text-sm text-red-700 mb-4">{t.error}</p>}
+      {status === 'error' && (
+        <p role="alert" className="text-sm text-red-700 mb-4">
+          {t.error}{' '}
+          <a href={whatsappUrl(dictionary[lang].floatingWhatsApp.message)} target="_blank" rel="noopener noreferrer" data-umami-event="whatsapp-form-gagal" className="font-semibold underline">
+            {t.errorWhatsApp}
+          </a>
+        </p>
+      )}
       <button type="submit" disabled={status === 'submitting'} className="w-full py-3.5 bg-blue-700 hover:bg-blue-800 disabled:bg-slate-400 text-white font-semibold rounded-md transition-colors flex items-center justify-center gap-2 group">
         {status === 'submitting' ? t.submitting : t.submit}
         {status !== 'submitting' && <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>}

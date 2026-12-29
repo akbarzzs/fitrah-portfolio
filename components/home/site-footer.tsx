@@ -10,7 +10,7 @@ export default function SiteFooter({ lang }: { lang: Language }) {
       <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
         <p className="text-center md:text-left">{footer}</p>
         <div className="flex gap-6">
-          <Link href={localizedPath('/privacy', lang)} className="hover:text-white transition-colors">
+          <Link href={localizedPath('/privacy', lang)} className="py-1 hover:text-white transition-colors">
             {contact.privacy}
           </Link>
         </div>

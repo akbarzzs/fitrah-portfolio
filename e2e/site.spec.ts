@@ -31,6 +31,7 @@ test('contact form shows error state when submission fails', async ({ page }) =>
   await form.locator('button[type="submit"]').click();
 
   await expect(page.getByRole('status')).toHaveCount(0);
+  await expect(form.locator('[role="alert"] a[href^="https://wa.me/"]')).toBeVisible();
   await expect(form.locator('button[type="submit"]')).toBeEnabled();
 });
 

@@ -9,8 +9,8 @@ export default function HeroSection({ lang }: { lang: Language }) {
 
   return (
     <section className="relative isolate flex items-center overflow-hidden bg-slate-50 px-6 pt-6 pb-16 md:py-28">
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-0 md:grid-cols-12 md:gap-12">
-        <div className="relative z-10 flex flex-col items-start text-left md:col-span-6">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-0 md:gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="relative z-10 flex flex-col items-start text-left lg:col-span-6">
           <FadeUp>
             <div className="mb-6 inline-block border-l-2 border-blue-600 px-3 py-1 text-sm font-semibold tracking-wide text-blue-700">
               {hero.badge}
@@ -35,14 +35,15 @@ export default function HeroSection({ lang }: { lang: Language }) {
           </FadeUp>
         </div>
 
-        <div className="absolute inset-0 z-0 md:relative md:col-span-6 md:col-start-7 md:aspect-[4/3] md:overflow-hidden md:rounded-lg md:border md:border-slate-200 md:bg-white md:shadow-sm">
+        <div className="absolute inset-0 z-0 md:relative md:aspect-[16/9] lg:col-span-6 lg:col-start-7 lg:aspect-[4/3] md:overflow-hidden md:rounded-lg md:border md:border-slate-200 md:bg-white md:shadow-sm">
           <Image
             src="/images/hero-sop.webp"
             alt={hero.widgetImageAlt}
             fill
-            sizes="(max-width: 767px) 100vw, (max-width: 1536px) 50vw, 40vw"
+            sizes="(max-width: 1023px) 100vw, (max-width: 1536px) 50vw, 40vw"
             className="absolute inset-0 h-full w-full scale-105 object-cover blur-[2px] md:scale-100 md:blur-none"
             loading="eager"
+            fetchPriority="high"
           />
           <div aria-hidden="true" className="absolute inset-0 bg-slate-50/85 md:hidden" />
         </div>

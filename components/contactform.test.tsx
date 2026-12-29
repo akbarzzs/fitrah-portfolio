@@ -56,7 +56,7 @@ describe('ContactForm component', () => {
     fireEvent.click(screen.getByRole('button', { name: dictionary.en.contactForm.submit }));
 
     await waitFor(() => {
-      expect(screen.getByRole('alert').textContent).toBe(dictionary.en.contactForm.error);
+      expect(screen.getByRole('alert').textContent).toContain(dictionary.en.contactForm.error);
     });
   });
 });
