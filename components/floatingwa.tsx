@@ -1,16 +1,42 @@
+'use client';
+import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { dictionary, type Language } from '../lib/dictionary';
 import { contactDetails } from '../lib/contact';
 
 export default function FloatingWA({ lang }: { lang: Language }) {
   const t = dictionary[lang].floatingWhatsApp;
   const message = encodeURIComponent(t.message);
+  const pathname = usePathname();
+  const [footerVisible, setFooterVisible] = useState(false);
+
+  useEffect(() => {
+    const update = () => {
+      // Routes kept hidden by Next.js have footers with no height; skip those.
+      setFooterVisible(Array.from(document.querySelectorAll('footer')).some((footer) => {
+        const { top, height } = footer.getBoundingClientRect();
+        return height > 0 && top < window.innerHeight;
+      }));
+    };
+
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    return () => {
+      window.removeEventListener('scroll', update);
+      window.removeEventListener('resize', update);
+    };
+  }, [pathname]);
   
   return (
     <a
       href={`https://wa.me/${contactDetails.whatsapp}?text=${message}`}
       target="_blank"
+      // Some mobile browsers add inline styles to fixed buttons before React hydrates.
+      suppressHydrationWarning
+      data-umami-event="whatsapp-melayang"
       rel="noopener noreferrer"
-      className="fixed bottom-6 right-6 z-[9999] bg-[#16864a] text-white p-3.5 rounded-xl shadow-md hover:bg-[#116b3b] transition-colors duration-200 flex items-center justify-center"
+      className={`fixed bottom-6 right-6 z-[9999] bg-[#16864a] text-white p-3.5 rounded-xl shadow-md hover:bg-[#116b3b] transition-all duration-200 flex items-center justify-center ${footerVisible ? 'invisible opacity-0' : ''}`}
       aria-label={t.label}
       title={t.label}
     >

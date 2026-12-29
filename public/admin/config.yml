@@ -1,6 +1,29 @@
 backend:
   name: git-gateway
+  repo: akbarzzs/fitrah-portfolio
   branch: main
+  auth_type: pkce
+  base_url: https://auth.decapbridge.com
+  auth_endpoint: /sites/bb9ad178-fb46-41ee-bc46-d22ccef61152/pkce
+  auth_token_endpoint: /sites/bb9ad178-fb46-41ee-bc46-d22ccef61152/token
+  gateway_url: https://gateway.decapbridge.com
+  # Editor emails are left out on purpose: this repository is public.
+  commit_messages:
+    create: 'Create {{collection}} “{{slug}}” via DecapBridge'
+    update: 'Update {{collection}} “{{slug}}” via DecapBridge'
+    delete: 'Delete {{collection}} “{{slug}}” via DecapBridge'
+    uploadMedia: 'Upload “{{path}}” via DecapBridge'
+    deleteMedia: 'Delete “{{path}}” via DecapBridge'
+    openAuthoring: 'Message {{message}} via DecapBridge'
+
+auth:
+  email_claim: email
+  first_name_claim: first_name
+  last_name_claim: last_name
+  avatar_url_claim: avatar_url
+
+logo_url: https://decapbridge.com/decapcms-with-bridge.svg
+site_url: https://konsultan-sop-job-description.netlify.app
 
 publish_mode: editorial_workflow
 

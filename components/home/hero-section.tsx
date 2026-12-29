@@ -17,18 +17,21 @@ export default function HeroSection({ lang }: { lang: Language }) {
             </div>
             <h1 className="mb-6 text-4xl font-bold leading-[1.12] tracking-tight text-white sm:text-5xl md:text-6xl md:text-slate-900">
               {hero.titleMain} <br />
-              <span className="text-blue-300 md:text-blue-700">{hero.titleHighlight}</span>
+              <span className="text-blue-700 [text-shadow:0_0_2px_rgb(255_255_255/0.55)] md:[text-shadow:none]">{hero.titleHighlight}</span>
             </h1>
             <p className="mb-8 max-w-xl text-lg leading-relaxed text-slate-200 md:text-slate-600">
               {hero.desc}
             </p>
-            <Link
-              href={`${localizedPath('/', lang)}#services`}
-              className="group inline-flex w-fit max-w-full items-center justify-center gap-2 rounded-md border border-blue-500 bg-blue-700 px-7 py-3.5 font-semibold text-white transition-colors duration-200 hover:bg-blue-800"
-            >
-              {hero.cta}
-              <svg className="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
-            </Link>
+            <div>
+              <Link
+                href={`${localizedPath('/', lang)}#contact`}
+                data-umami-event="konsultasi-hero"
+                className="group inline-flex w-fit max-w-full items-center justify-center gap-2 rounded-md border border-blue-500 bg-blue-700 px-7 py-3.5 font-semibold text-white transition-colors duration-200 hover:bg-blue-800"
+              >
+                {hero.ctaPrimary}
+                <svg className="h-5 w-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+              </Link>
+            </div>
           </FadeUp>
         </div>
 

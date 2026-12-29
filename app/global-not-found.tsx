@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { dictionary } from '../lib/dictionary';
 
 export const metadata: Metadata = {
-  title: '404 | Fitrah Ali Akbar',
+  title: '404 | Konsultan SOP',
   robots: {
     index: false,
     follow: false,

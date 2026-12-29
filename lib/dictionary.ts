@@ -24,16 +24,20 @@ export const dictionary = {
       titleMain: "Bisnis Tetap Jalan Mulus,",
       titleHighlight: "Bahkan Saat Anda Liburan.",
       desc: "Hentikan ketergantungan operasional pada figur tertentu. Kami bantu bangun SOP terstruktur, praktis, dan siap dieksekusi tim tanpa perlu Anda awasi 24/7.",
-      cta: "Pelajari Layanan",
+      ctaPrimary: "Konsultasi Sekarang",
       widgetImageAlt: "Konsultan menunjuk diagram tahapan pengembangan SOP di papan tulis",
     },
     services: {
-      title: "Layanan & Solusi SOP",
+      title: "Jasa SOP & Job Description",
       desc: "Pendekatan komprehensif untuk merapikan dan memodernisasi sistem operasional bisnis Anda.",
       items: [
         {
           title: "Penyusunan SOP End-to-End",
           desc: "Pembuatan dokumen SOP lengkap, Flowchart alur kerja, dan Instruksi Kerja (IK) yang disesuaikan 100% dengan kondisi nyata perusahaan Anda.",
+        },
+        {
+          title: "Penyusunan Job Description",
+          desc: "Merumuskan tujuan jabatan, tugas, wewenang, dan tanggung jawab tiap posisi agar peran karyawan jelas dan tidak saling tumpang tindih.",
         },
         {
           title: "Audit Process & Bottleneck",
@@ -47,14 +51,21 @@ export const dictionary = {
     },
     about: {
       badge: "Tentang Konsultan",
-      imageAlt: "Profil konsultan SOP",
-      imageTitle: "Praktisi Lapangan",
-      imageDesc: "Bukan Sekadar Teori Akademis",
+      industriesTitle: "Bidang Pengalaman",
+      industries: [
+        { name: "Koperasi", desc: "SOP simpan pinjam, keanggotaan, dan pelaporan pengurus." },
+        { name: "Perhotelan", desc: "SOP front office, housekeeping, dan layanan tamu." },
+        { name: "Retail", desc: "SOP kasir, stok gudang, dan pelayanan toko." },
+        { name: "Tourism", desc: "SOP reservasi, operasional tur, dan penanganan keluhan." },
+        { name: "Startup", desc: "Alur kerja dan job description untuk tim yang bertumbuh." },
+      ],
+      industriesNote: "Bidang Anda belum ada?",
+      industriesCta: "Diskusikan dengan kami",
       titlePart1: "Ditangani Langsung oleh",
-      titlePart2: "Eks-Director HR Hotel Bintang 5.",
-      desc: "SOP yang baik tidak lahir dari template internet, melainkan dari jam terbang di lapangan. Sistem Anda akan didesain oleh praktisi dengan rekam jejak panjang sebagai Director of Human Resources di Grand Hyatt Jakarta.",
-      point1Title: "Standar Internasional",
-      point1Desc: "Mengadaptasi kedisiplinan dan kerapian alur kerja hotel kasta tertinggi ke dalam skala bisnis Anda.",
+      titlePart2: "Praktisi Berpengalaman.",
+      desc: "SOP yang baik tidak lahir dari template internet, melainkan dari pengalaman di lapangan. Sistem Anda dirancang oleh praktisi yang berpengalaman di bidang Koperasi, Perhotelan, Retail, Tourism, Startup, dan bidang sejenis.",
+      point1Title: "Pengalaman Lintas Industri",
+      point1Desc: "Menyesuaikan alur kerja dengan karakter dan skala bisnis di bidang Anda.",
       point2Title: "Fokus pada Eksekusi SDM",
       point2Desc: "Merancang SOP yang humanis, mudah dipahami karyawan, dan minim resistensi saat diterapkan.",
     },
@@ -81,17 +92,17 @@ export const dictionary = {
     },
     faq: {
       title: "Pertanyaan Seputar SOP",
-      desc: "Jawaban atas pertanyaan yang paling sering diajukan oleh calon klien kami.",
+      desc: "Pertanyaan yang sering muncul seputar penyusunan SOP dan Job Description.",
     },
     contact: {
       title: "Siap Merapikan Sistem Operasional Bisnis Anda?",
       desc: "Mari diskusikan kendala operasional perusahaan Anda. Kami siap memberikan penawaran program konsultasi SOP terbaik.",
-      emailBtn: "Konsultasi via Email",
-      linkedin: "LinkedIn",
+      whatsappBtn: "Konsultasi via WhatsApp",
+      privacy: "Kebijakan Privasi",
     },
     contactForm: {
       successTitle: "Pesan Terkirim!",
-      successMessage: "Terima kasih telah menghubungi. Saya akan segera membalas email Anda.",
+      successMessage: "Terima kasih telah menghubungi. Kami akan segera membalas email Anda.",
       sendAnother: "Kirim Pesan Lain",
       name: "Nama / Perusahaan",
       email: "Email Bisnis",
@@ -103,6 +114,7 @@ export const dictionary = {
       submitting: "Mengirim...",
       error: "Pesan belum dapat dikirim. Silakan coba lagi.",
       honeypotLabel: "Jangan isi kolom ini jika Anda manusia:",
+      privacyNote: "Data Anda hanya dipakai untuk menindaklanjuti konsultasi.",
     },
     articleAuthorRole: "Konsultan SOP & Sistem Operasional",
     backToTop: "Kembali ke atas",
@@ -121,7 +133,20 @@ export const dictionary = {
       description: "Maaf, halaman yang Anda cari mungkin sudah dipindah, dihapus, atau memang tidak pernah ada.",
       home: "Kembali ke Beranda",
     },
-    footer: "© 2026 Layanan Jasa Pembuatan SOP Perusahaan. Hak cipta dilindungi.",
+    footer: "© Konsultan SOP & Job Description. Hak cipta dilindungi.",
+    privacyPage: {
+      title: "Kebijakan Privasi",
+      desc: "Cara kami mengelola data yang Anda kirim melalui situs ini.",
+      sections: [
+        { heading: "Data yang kami kumpulkan", body: "Nama atau nama perusahaan, alamat email, dan pesan yang Anda isi di form konsultasi. Jika Anda menghubungi kami lewat WhatsApp atau email, kami juga menerima nomor atau alamat serta isi percakapan Anda." },
+        { heading: "Tujuan penggunaan", body: "Data hanya dipakai untuk membalas dan menindaklanjuti permintaan konsultasi Anda. Kami tidak menjual data Anda." },
+        { heading: "Penyimpanan dan pihak ketiga", body: "Situs dan form ini berjalan di layanan Netlify, yang memproses dan menyimpan kiriman form, termasuk di server di luar Indonesia. Percakapan WhatsApp dan email mengikuti kebijakan masing-masing penyedia layanan." },
+        { heading: "Hak Anda", body: "Anda dapat meminta untuk melihat, memperbaiki, atau menghapus data Anda dengan menghubungi kami." },
+      ],
+      analytics: { heading: "Statistik kunjungan", body: "Kami memakai Umami untuk menghitung kunjungan dan klik tombol secara agregat. Umami tidak memakai cookie dan tidak melacak Anda di situs lain." },
+      contactTitle: "Ada pertanyaan soal data Anda?",
+      contactForm: "Isi Form Konsultasi",
+    },
     faqList: [
       {
         question: "Berapa lama proses pengerjaan SOP ini selesai?",
@@ -138,6 +163,10 @@ export const dictionary = {
       {
         question: "Bagaimana jika ada alur bisnis yang berubah di masa depan?",
         answer: "Kami sadar bisnis itu dinamis. Oleh karena itu, kami memberikan dokumen digital (softcopy) dalam format yang sangat mudah Anda sunting dan perbarui sendiri secara mandiri jika ada perubahan di masa depan."
+      },
+      {
+        question: "Berapa biaya jasa pembuatan SOP dan Job Description?",
+        answer: "Biaya bergantung pada skala bisnis, jumlah departemen, dan lingkup pekerjaan. Ceritakan kebutuhan Anda lewat WhatsApp atau form konsultasi, lalu kami susun penawaran yang sesuai."
       }
     ],
     blogPage: {
@@ -182,16 +211,20 @@ export const dictionary = {
       titleMain: "Keep Your Business Running Smoothly,",
       titleHighlight: "Even on Vacation.",
       desc: "Stop relying on specific individuals. We help build structured, practical SOPs ready to be executed by your team without 24/7 supervision.",
-      cta: "Explore Services",
+      ctaPrimary: "Consult Now",
       widgetImageAlt: "Consultant pointing to an SOP development diagram on a whiteboard",
     },
     services: {
-      title: "SOP Services & Solutions",
+      title: "SOP & Job Description Services",
       desc: "A comprehensive approach to streamline and modernize your business operations.",
       items: [
         {
           title: "End-to-End SOP Creation",
           desc: "Complete SOP documents, workflows, and Work Instructions tailored 100% to your company's actual conditions.",
+        },
+        {
+          title: "Job Description Development",
+          desc: "Defining the purpose, duties, authority, and responsibilities of every position so roles are clear and do not overlap.",
         },
         {
           title: "Process & Bottleneck Audit",
@@ -205,14 +238,21 @@ export const dictionary = {
     },
     about: {
       badge: "About the Consultant",
-      imageAlt: "SOP consultant profile",
-      imageTitle: "Field Practitioner",
-      imageDesc: "More Than Academic Theory",
+      industriesTitle: "Industry Experience",
+      industries: [
+        { name: "Cooperatives", desc: "Savings and loans, membership, and management reporting SOPs." },
+        { name: "Hospitality", desc: "Front office, housekeeping, and guest service SOPs." },
+        { name: "Retail", desc: "Cashier, warehouse stock, and store service SOPs." },
+        { name: "Tourism", desc: "Booking, tour operations, and complaint handling SOPs." },
+        { name: "Startups", desc: "Workflows and job descriptions for growing teams." },
+      ],
+      industriesNote: "Don't see your field?",
+      industriesCta: "Talk to us",
       titlePart1: "Handled Directly by an",
-      titlePart2: "Ex-HR Director of a 5-Star Hotel.",
-      desc: "Good SOPs are not born from internet templates, but from field experience. Your system will be designed by a practitioner with a long track record as Director of Human Resources at Grand Hyatt Jakarta.",
-      point1Title: "International Standards",
-      point1Desc: "Adapting the discipline and neatness of top-tier hotel workflows into your business scale.",
+      titlePart2: "Experienced Practitioner.",
+      desc: "Good SOPs are not born from internet templates, but from field experience. Your system is designed by a practitioner experienced in cooperatives, hospitality, retail, tourism, startups, and similar fields.",
+      point1Title: "Cross-Industry Experience",
+      point1Desc: "Fitting workflows to the character and scale of the business you run.",
       point2Title: "Focus on HR Execution",
       point2Desc: "Designing humane SOPs that are easily understood by employees and encounter minimal resistance upon implementation.",
     },
@@ -239,17 +279,17 @@ export const dictionary = {
     },
     faq: {
       title: "SOP Frequently Asked Questions",
-      desc: "Answers to the most frequently asked questions by our prospective clients.",
+      desc: "Common questions about building SOPs and job descriptions.",
     },
     contact: {
       title: "Ready to Streamline Your Business Operations?",
       desc: "Let's discuss your company's operational bottlenecks. We are ready to provide the best SOP consulting program offer.",
-      emailBtn: "Consult via Email",
-      linkedin: "LinkedIn",
+      whatsappBtn: "Consult on WhatsApp",
+      privacy: "Privacy Policy",
     },
     contactForm: {
       successTitle: "Message Sent!",
-      successMessage: "Thank you for reaching out. I will reply to your email soon.",
+      successMessage: "Thank you for reaching out. We will reply to your email soon.",
       sendAnother: "Send Another Message",
       name: "Name / Company",
       email: "Business Email",
@@ -261,6 +301,7 @@ export const dictionary = {
       submitting: "Sending...",
       error: "Your message could not be sent. Please try again.",
       honeypotLabel: "Leave this field empty if you are human:",
+      privacyNote: "Your data is only used to follow up on your consultation.",
     },
     articleAuthorRole: "SOP & Operations Consultant",
     backToTop: "Back to top",
@@ -279,7 +320,20 @@ export const dictionary = {
       description: "Sorry, the page you are looking for may have moved, been deleted, or never existed.",
       home: "Return to Home",
     },
-    footer: "© 2026 Corporate SOP Consulting Services. All rights reserved.",
+    footer: "© SOP & Job Description Consultant. All rights reserved.",
+    privacyPage: {
+      title: "Privacy Policy",
+      desc: "How we handle the data you send through this site.",
+      sections: [
+        { heading: "Data we collect", body: "Your name or company name, email address, and the message you enter in the consultation form. If you contact us through WhatsApp or email, we also receive your number or address and the content of the conversation." },
+        { heading: "How we use it", body: "The data is only used to reply to and follow up on your consultation request. We do not sell your data." },
+        { heading: "Storage and third parties", body: "This site and its form run on Netlify, which processes and stores form submissions, including on servers outside Indonesia. WhatsApp and email conversations follow the policies of those providers." },
+        { heading: "Your rights", body: "You can ask to see, correct, or delete your data by contacting us." },
+      ],
+      analytics: { heading: "Visit statistics", body: "We use Umami to count visits and button clicks in aggregate. Umami does not use cookies and does not track you across other sites." },
+      contactTitle: "Questions about your data?",
+      contactForm: "Open Consultation Form",
+    },
     faqList: [
       {
         question: "How long does the SOP creation process take?",
@@ -296,6 +350,10 @@ export const dictionary = {
       {
         question: "What if there are business flow changes in the future?",
         answer: "We understand that business is dynamic. Therefore, we provide digital documents (softcopy) in formats that are very easy for you to edit and update independently if changes occur."
+      },
+      {
+        question: "How much does SOP and job description consulting cost?",
+        answer: "The cost depends on business size, number of departments, and scope of work. Tell us what you need on WhatsApp or through the consultation form, and we will prepare a matching proposal."
       }
     ],
     blogPage: {

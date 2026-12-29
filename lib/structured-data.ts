@@ -23,15 +23,7 @@ export function buildHomeJsonLd(lang: Language) {
         url: pageUrl,
         inLanguage: lang,
         description: t.hero.desc,
-        email: contactDetails.email,
         telephone: `+${contactDetails.whatsapp}`,
-        founder: {
-          '@type': 'Person',
-          name: 'Fitrah Ali Akbar',
-          jobTitle: t.articleAuthorRole,
-          sameAs: [contactDetails.linkedin],
-        },
-        sameAs: [contactDetails.linkedin],
       },
       {
         '@type': 'FAQPage',
@@ -77,9 +69,9 @@ export function buildBlogPostJsonLd({
       '@id': url,
     },
     author: {
-      '@type': 'Person',
-      name: 'Fitrah Ali Akbar',
-      sameAs: [contactDetails.linkedin],
+      '@type': 'Organization',
+      name: dictionary.id.nav.logoText,
+      url: localizedUrl('/', 'id'),
     },
     ...(datePublished ? { datePublished } : {}),
     ...(category ? { articleSection: category } : {}),

@@ -1,4 +1,4 @@
-# Fitrah Portfolio
+# Konsultan SOP & Job Description
 
 Company profile and blog for SOP and operations consulting, built with Next.js 16 App Router, TypeScript, and Tailwind CSS.
 
@@ -46,7 +46,9 @@ Set `NEXT_PUBLIC_SITE_URL` to the canonical site origin when deploying to a cust
 
 ## CMS and contact form
 
-The Decap CMS entrypoint is `public/admin/index.html` and its Git Gateway configuration is `public/admin/config.yml`. Netlify Identity and Git Gateway must be enabled in the Netlify site before CMS login works. The CMS writes blog posts to `content/blog/` and uploaded media to `public/images/uploads/`. The Decap bundle is pinned with Subresource Integrity; update its integrity hash when upgrading it. The Identity widget is loaded from the official Netlify host because that endpoint does not support the cross-origin request required for SRI. The active CMS uses Netlify Identity/Git Gateway, not local GitHub OAuth variables.
+The Decap CMS entrypoint is `public/admin/index.html`. Editors sign in through DecapBridge (PKCE), configured in `public/admin/config.yml`; invite them from the DecapBridge dashboard. DecapBridge commits to the GitHub repository with a fine-grained token stored in its dashboard, so renew that token there before it expires. The CMS writes blog posts to `content/blog/` and uploaded media to `public/images/uploads/`. The Decap bundle is pinned with Subresource Integrity; update its integrity hash when upgrading it.
+
+Visit statistics use Umami. They stay off unless `NEXT_PUBLIC_UMAMI_WEBSITE_ID` is set at build time.
 
 The contact form uses Netlify Forms. `public/contact.html` provides the static form definition used during Netlify's build-time form detection and is the static target for the browser's URL-encoded POST, as required by the Netlify Next.js adapter.
 

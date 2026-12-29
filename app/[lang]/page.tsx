@@ -24,11 +24,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!isLanguage(lang)) notFound();
   const isEnglish = lang === 'en';
   const title = isEnglish
-    ? 'SOP & Operations Consulting for Growing Businesses'
-    : 'Konsultan SOP & Job Description Perusahaan';
+    ? 'SOP & Job Description Consultant in Indonesia'
+    : 'Jasa Pembuatan SOP & Job Description Perusahaan';
   const description = isEnglish
-    ? 'Build practical SOPs, clear workflows, and reliable operating systems that help your team work consistently.'
-    : 'Susun SOP praktis, alur kerja yang jelas, dan sistem operasional yang membantu tim bekerja konsisten.';
+    ? 'SOP and job description consulting for cooperatives, hospitality, retail, tourism, and startups. Clear workflows your team can actually follow.'
+    : 'Jasa penyusunan SOP dan job description untuk koperasi, hotel, retail, tourism, dan startup. Konsultan SOP perusahaan dengan alur kerja yang mudah dijalankan.';
   const url = localizedUrl('/', lang);
 
   return {

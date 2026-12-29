@@ -1,7 +1,9 @@
 'use client';
+import Link from 'next/link';
 import { useId, useState, type FormEvent } from 'react';
 import { dictionary } from '../lib/dictionary';
 import type { Language } from '../lib/dictionary';
+import { localizedPath } from '../lib/site';
 
 export default function ContactForm({ lang }: { lang: Language }) {
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -31,6 +33,7 @@ export default function ContactForm({ lang }: { lang: Language }) {
 
       if (res.ok) {
         setStatus('success');
+        (window as Window & { umami?: { track: (event: string) => void } }).umami?.track('form-terkirim');
         form.reset();
       } else {
         console.error('Contact form submission failed with status', res.status);
@@ -92,6 +95,12 @@ export default function ContactForm({ lang }: { lang: Language }) {
         {status === 'submitting' ? t.submitting : t.submit}
         {status !== 'submitting' && <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>}
       </button>
+      <p className="mt-4 text-xs text-slate-500">
+        {t.privacyNote}{' '}
+        <Link href={localizedPath('/privacy', lang)} className="underline hover:text-blue-700">
+          {dictionary[lang].contact.privacy}
+        </Link>
+      </p>
     </form>
   );
 }

@@ -156,7 +156,7 @@ export default async function BlogPost({ params }: Props) {
           <h2 id="article-cta-title" className="text-xl md:text-2xl font-bold text-slate-900 mb-2">{t.ctaTitle}</h2>
           <p className="text-slate-600 mb-6">{t.ctaDesc}</p>
           <div className="flex flex-col gap-3 sm:flex-row">
-            <a href={whatsappUrl(dictionary[currentLang].floatingWhatsApp.message)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center justify-center rounded-md bg-blue-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-800">{t.ctaWhatsApp}</a>
+            <a href={whatsappUrl(dictionary[currentLang].floatingWhatsApp.message)} target="_blank" rel="noopener noreferrer" data-umami-event="whatsapp-artikel" className="inline-flex items-center justify-center rounded-md bg-blue-700 px-6 py-3 font-semibold text-white transition-colors hover:bg-blue-800">{t.ctaWhatsApp}</a>
             <Link href={`${localizedPath('/', currentLang)}#contact`} className="inline-flex items-center justify-center rounded-md border border-blue-300 bg-white px-6 py-3 font-semibold text-blue-800 transition-colors hover:bg-blue-100">{t.ctaForm}</Link>
           </div>
         </aside>
@@ -164,10 +164,10 @@ export default async function BlogPost({ params }: Props) {
         <div className="mt-14 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 rounded-full bg-slate-100 text-blue-700 flex items-center justify-center font-semibold text-xl">
-              F
+              K
             </div>
             <div>
-              <p className="font-bold text-slate-900">Fitrah Ali Akbar</p>
+              <p className="font-bold text-slate-900">{dictionary[currentLang].nav.logoText}</p>
               <p className="text-sm text-slate-500">{dictionary[currentLang].articleAuthorRole}</p>
             </div>
           </div>

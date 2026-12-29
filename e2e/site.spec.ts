@@ -80,3 +80,10 @@ test('article offers a WhatsApp consultation shortcut', async ({ page }) => {
   await expect(cta.locator('a[href^="https://wa.me/"]')).toBeVisible();
   await expect(cta.locator('a[href$="#contact"]')).toBeVisible();
 });
+
+test('contact form links to the privacy policy', async ({ page }) => {
+  await page.goto('/id');
+  await page.locator('form[name="contact"] a[href="/id/privacy"]').click();
+  await expect(page).toHaveURL(/\/id\/privacy$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Kebijakan Privasi' })).toBeVisible();
+});

@@ -35,6 +35,8 @@ export function proxy(request: NextRequest) {
     || pathname === '/favicon.ico'
     || pathname === '/robots.txt'
     || pathname === '/sitemap.xml'
+    // Google Search Console ownership file in public/.
+    || pathname === '/google0b60de9944a02d7f.html'
     || pathname === '/_not-found'
     || pathname === '/__not-found__'
     || pathname.startsWith('/__not-found__/')

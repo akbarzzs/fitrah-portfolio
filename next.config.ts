@@ -36,18 +36,19 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     const isDevelopment = process.env.NODE_ENV !== 'production';
+    const analytics = process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID;
     const appContentSecurityPolicy = [
       "default-src 'self'",
       "base-uri 'self'",
       "object-src 'none'",
       "frame-ancestors 'none'",
       "form-action 'self'",
-      `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ''}`,
+      `script-src 'self' 'unsafe-inline'${isDevelopment ? " 'unsafe-eval'" : ''}${analytics ? ' https://cloud.umami.is' : ''}`,
       "script-src-attr 'none'",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https:",
-      "connect-src 'self'",
+      `connect-src 'self'${analytics ? ' https://gateway.umami.is' : ''}`,
       ...(!isDevelopment ? ['upgrade-insecure-requests'] : []),
     ].join('; ');
     const adminContentSecurityPolicy = [
@@ -55,14 +56,14 @@ const nextConfig: NextConfig = {
       "base-uri 'self'",
       "object-src 'none'",
       "frame-ancestors 'none'",
-      "form-action 'self' https://github.com https://*.netlify.com",
-      "script-src 'self' 'unsafe-eval' https://identity.netlify.com https://unpkg.com",
+      "form-action 'self' https://auth.decapbridge.com",
+      "script-src 'self' 'unsafe-eval' https://unpkg.com",
       "script-src-attr 'none'",
       "style-src 'self' 'unsafe-inline' https://unpkg.com",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data: https:",
-      "connect-src 'self' https://identity.netlify.com https://api.netlify.com https://*.netlify.com https://*.netlify.app https://api.github.com https://github.com https://unpkg.com",
-      "frame-src 'self' https://*.netlify.com https://*.netlify.app https://github.com",
+      "connect-src 'self' blob: https://auth.decapbridge.com https://gateway.decapbridge.com https://unpkg.com",
+      "frame-src 'self'",
     ].join('; ');
 
     return [
