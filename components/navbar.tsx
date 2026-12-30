@@ -62,8 +62,12 @@ function NavbarContent({ lang }: { lang: Language }) {
   return (
     <nav aria-label={t.navigationLabel} className="sticky top-0 z-50 bg-white border-b border-slate-200">
       <div className="max-w-7xl mx-auto px-6 py-3.5 flex justify-between items-center">
-        <Link href={homePath} className="max-w-[calc(100vw-6rem)] truncate text-lg sm:text-xl font-semibold text-slate-900 tracking-tight hover:text-blue-700 transition-colors">
-          {t.logoText}
+        <Link href={homePath} className="flex min-w-0 max-w-[calc(100vw-6rem)] items-center gap-3 text-slate-900 hover:text-blue-700 transition-colors">
+          <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-blue-700 text-base font-bold tracking-tight text-white">SC</span>
+          <span className="flex min-w-0 flex-col leading-tight">
+            <span className="truncate text-lg font-semibold tracking-tight">{t.logoText}</span>
+            <span className="text-[11px] sm:text-xs font-medium text-slate-500">{t.logoTagline}</span>
+          </span>
         </Link>
 
         <button
@@ -94,7 +98,6 @@ function NavbarContent({ lang }: { lang: Language }) {
             href={localizedPath(routePath, newLang)}
             onClick={(event) => preserveLanguageLocation(event, newLang)}
             className="relative inline-flex items-center bg-slate-100 border border-slate-200 rounded-md p-1 w-20 h-9 transition-colors hover:border-slate-300"
-            aria-label={`ID EN: ${t.switchLanguage}`}
           >
             {/* Sliding Pill Indicator */}
             <span
@@ -109,6 +112,7 @@ function NavbarContent({ lang }: { lang: Language }) {
             <span className={`relative z-10 w-1/2 text-center text-xs font-semibold transition-colors select-none ${lang === 'en' ? 'text-white' : 'text-slate-600'}`}>
               EN
             </span>
+            <span className="sr-only"> {t.switchLanguage}</span>
           </a>
         </div>
       </div>

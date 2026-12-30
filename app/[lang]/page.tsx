@@ -46,7 +46,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url,
-      siteName: 'Konsultan SOP & Job Description',
+      siteName: 'S Consulting',
       locale: isEnglish ? 'en_US' : 'id_ID',
       alternateLocale: isEnglish ? 'id_ID' : 'en_US',
       type: 'website',

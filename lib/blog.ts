@@ -1,6 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import matter from 'gray-matter';
+import { slugify } from './slugify.mjs';
 
 const postsDirectory = path.join(process.cwd(), 'content', 'blog');
 
@@ -55,11 +56,20 @@ export function parseFrontmatter(
   };
 }
 
-function readPost(slug: string): BlogPost | null {
-  if (!/^[\w-]+$/.test(slug)) return null;
+function postFiles(): Map<string, string> {
+  return new Map(
+    fs
+      .readdirSync(postsDirectory)
+      .filter((fileName) => fileName.endsWith('.md'))
+      .map((fileName) => [slugify(fileName.slice(0, -3)), fileName]),
+  );
+}
 
-  const fullPath = path.join(postsDirectory, `${slug}.md`);
-  if (!fs.existsSync(fullPath)) return null;
+function readPost(slug: string): BlogPost | null {
+  const fileName = postFiles().get(slug);
+  if (!fileName) return null;
+
+  const fullPath = path.join(postsDirectory, fileName);
 
   const { data, content } = matter(fs.readFileSync(fullPath, 'utf8'));
 
@@ -71,10 +81,8 @@ function readPost(slug: string): BlogPost | null {
 }
 
 export function getAllPosts(): BlogPostSummary[] {
-  return fs
-    .readdirSync(postsDirectory)
-    .filter((fileName) => fileName.endsWith('.md'))
-    .map((fileName) => readPost(fileName.slice(0, -3)))
+  return [...postFiles().keys()]
+    .map(readPost)
     .filter((post): post is BlogPost => post !== null)
     .map(({ slug, frontmatter }) => ({ slug, frontmatter }))
     .sort((a, b) => {

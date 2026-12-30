@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props) {
       title,
       description: desc,
       url,
-      siteName: 'Konsultan SOP & Job Description',
+      siteName: 'S Consulting',
       locale: currentLang === 'en' ? 'en_US' : 'id_ID',
       type: 'website' as const,
       images: ogImages(currentLang, title),

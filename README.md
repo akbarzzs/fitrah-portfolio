@@ -1,4 +1,4 @@
-# Konsultan SOP & Job Description
+# S Consulting: Konsultan SOP & Job Description
 
 Company profile and blog for SOP and operations consulting, built with Next.js 16 App Router, TypeScript, and Tailwind CSS.
 

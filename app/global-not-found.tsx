@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { dictionary } from '../lib/dictionary';
 
 export const metadata: Metadata = {
-  title: '404 | Konsultan SOP',
+  title: '404 | S Consulting',
   robots: {
     index: false,
     follow: false,

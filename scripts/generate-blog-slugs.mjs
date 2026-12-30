@@ -1,12 +1,13 @@
 import { readdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { slugify } from '../lib/slugify.mjs';
 
 const blogDirectory = join(process.cwd(), 'content', 'blog');
 const filenames = await readdir(blogDirectory);
 const slugs = filenames
   .filter((filename) => filename.endsWith('.md'))
-  .map((filename) => filename.slice(0, -3))
-  .filter((slug) => /^[\w-]+$/.test(slug))
+  .map((filename) => slugify(filename.slice(0, -3)))
+  .filter(Boolean)
   .sort();
 
 const generatedFile = join(process.cwd(), 'lib', 'generated-blog-slugs.ts');

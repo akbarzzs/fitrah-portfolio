@@ -11,17 +11,17 @@ import { umamiWebsiteId } from '../../lib/analytics';
 export const metadata: Metadata = {
   metadataBase: siteUrl,
   title: {
-    default: 'Konsultan SOP & Job Description Perusahaan',
-    template: '%s | Konsultan SOP',
+    default: 'S Consulting | Konsultan SOP & Job Description',
+    template: '%s | S Consulting',
   },
   description: 'Hentikan ketergantungan operasional bisnis pada figur tertentu. Layanan jasa pembuatan SOP, audit proses bisnis, dan sistem operasional untuk koperasi, perhotelan, retail, tourism, dan startup.',
   openGraph: {
     title: 'Jasa Pembuatan SOP & Sistem Manajemen Perusahaan',
     description: 'Kami bantu susun SOP terstruktur, praktis, dan siap dieksekusi tim tanpa perlu Anda awasi 24/7.',
-    siteName: 'Konsultan SOP & Job Description',
+    siteName: 'S Consulting',
     locale: 'id_ID',
     type: 'website',
-    images: ogImages('id', 'Konsultan SOP & Job Description'),
+    images: ogImages('id', 'S Consulting'),
   },
   twitter: { card: 'summary_large_image' },
 };

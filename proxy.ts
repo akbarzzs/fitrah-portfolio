@@ -33,6 +33,7 @@ export function proxy(request: NextRequest) {
     || pathname.startsWith('/admin/')
     || pathname === '/contact.html'
     || pathname === '/favicon.ico'
+    || pathname === '/apple-icon.png'
     || pathname === '/robots.txt'
     || pathname === '/sitemap.xml'
     // Google Search Console ownership file in public/.

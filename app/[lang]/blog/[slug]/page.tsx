@@ -51,7 +51,7 @@ export async function generateMetadata({ params }: Props) {
       title,
       description,
       url,
-      siteName: 'Konsultan SOP & Job Description',
+      siteName: 'S Consulting',
       locale: 'id_ID',
       type: 'article' as const,
       images: ogImages('id', title),
@@ -163,8 +163,8 @@ export default async function BlogPost({ params }: Props) {
 
         <div className="mt-14 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-full bg-slate-100 text-blue-700 flex items-center justify-center font-semibold text-xl">
-              K
+            <div className="w-12 h-12 rounded-full bg-slate-100 text-blue-700 flex items-center justify-center font-semibold text-lg">
+              SC
             </div>
             <div>
               <p className="font-bold text-slate-900">{dictionary[currentLang].nav.logoText}</p>

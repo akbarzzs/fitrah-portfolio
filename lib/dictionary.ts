@@ -13,7 +13,8 @@ export const dictionary = {
       experience: "Tahap Kerja",
       blog: "Blog",
       contact: "Kontak",
-      logoText: "Konsultan SOP & Job Description",
+      logoText: "S Consulting",
+      logoTagline: "Konsultan SOP & Job Description",
       navigationLabel: "Navigasi utama",
       menu: "Buka navigasi",
       closeMenu: "Tutup navigasi",
@@ -123,7 +124,7 @@ export const dictionary = {
     backToTop: "Kembali ke atas",
     floatingWhatsApp: {
       label: "Chat melalui WhatsApp",
-      message: "Halo tim Konsultan SOP, saya ingin berdiskusi tentang sistem operasional bisnis.",
+      message: "Halo tim S Consulting, saya ingin berdiskusi tentang sistem operasional bisnis.",
     },
     errorPage: {
       title: "Terjadi Kendala",
@@ -136,7 +137,7 @@ export const dictionary = {
       description: "Maaf, halaman yang Anda cari mungkin sudah dipindah, dihapus, atau memang tidak pernah ada.",
       home: "Kembali ke Beranda",
     },
-    footer: "© Konsultan SOP & Job Description. Hak cipta dilindungi.",
+    footer: "© S Consulting · Konsultan SOP & Job Description. Hak cipta dilindungi.",
     privacyPage: {
       title: "Kebijakan Privasi",
       desc: "Cara kami mengelola data yang Anda kirim melalui situs ini.",
@@ -203,7 +204,8 @@ export const dictionary = {
       experience: "Process",
       blog: "Blog",
       contact: "Contact",
-      logoText: "Corporate SOP Consultant",
+      logoText: "S Consulting",
+      logoTagline: "SOP & Job Description Consultant",
       navigationLabel: "Main navigation",
       menu: "Open navigation",
       closeMenu: "Close navigation",
@@ -326,7 +328,7 @@ export const dictionary = {
       description: "Sorry, the page you are looking for may have moved, been deleted, or never existed.",
       home: "Return to Home",
     },
-    footer: "© SOP & Job Description Consultant. All rights reserved.",
+    footer: "© S Consulting · SOP & Job Description Consultant. All rights reserved.",
     privacyPage: {
       title: "Privacy Policy",
       desc: "How we handle the data you send through this site.",
